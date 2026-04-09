@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Zalgo Translator</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+        textarea {
+            width: 80%;
+            height: 150px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #00ff41;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        button {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #008f11; }
+        #output {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px dashed #555;
+            padding: 20px;
+            width: 80%;
+            min-height: 100px;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ZALGO_GENERATOR_V1.0</h1>
+
+    <textarea id="input" placeholder="Введите текст здесь..."></textarea>
+
+    <div class="controls">
+        Уровень хаоса: <input type="range" id="chaos" min="1" max="50" value="15">
+        <button onclick="translateText()">ИСКАЗИТЬ</button>
+    </div>
+
+    <div id="output">Результат появится здесь...</div>
+
+    <script>
+        // Диапазоны "шумных" символов Unicode
+        const soul = {
+            up: [0x0300, 0x036F],
+            middle: [0x0310, 0x031F],
+            down: [0x0320, 0x0362]
+        };
+
+        function rand(max) { return Math.floor(Math.random() * max); }
+
+        function translateText() {
+            const text = document.getElementById('input').value;
+            const chaosLevel = document.getElementById('chaos').value;
+            let result = "";
+
+            for (let i = 0; i < text.length; i++) {
+                result += text[i];
+                
+                // Добавляем случайные символы сверху, снизу и посередине
+                for (let j = 0; j < chaosLevel; j++) {
+                    let type = Object.keys(soul)[rand(3)];
+                    let range = soul[type];
+                    let charCode = range[0] + rand(range[1] - range[0]);
+                    result += String.fromCharCode(charCode);
+                }
+            }
+            document.getElementById('output').innerText = result;
+        }
+    </script>
+</body>
+</html>
